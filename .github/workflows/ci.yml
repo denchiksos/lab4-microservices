@@ -29,6 +29,10 @@ jobs:
   docker-build-push:
     needs: build-and-test
     runs-on: ubuntu-latest
+    # 👇 Добавьте эти две строки
+    permissions:
+      contents: read
+      packages: write
     strategy:
       matrix:
         service: [order-service, inventory-service, payment-service, notification-service]
