@@ -1,5 +1,5 @@
 # Лабораторная работа №4: Реализация микросервисов
-
+[![CI/CD Pipeline](https://github.com/denchiksos/lab4-microservices/actions/workflows/ci.yml/badge.svg)](https://github.com/denchiksos/lab4-microservices/actions/workflows/ci.yml)
 ## 📌 Описание проекта
 Реализация микросервисной архитектуры для системы интернет-магазина. Проект демонстрирует синхронное и асинхронное взаимодействие, а также паттерн Сага с компенсацией при сбоях.
 
@@ -69,3 +69,8 @@
 * 📦 [Inventory Service](services/inventory-service) — резервирование товаров.
 * 💳 [Payment Service](services/payment-service) — обработка платежей.
 * ✉️ [Notification Service](services/notification-service) — отправка уведомлений.
+## 🚀 CI/CD Пайплайн
+В проекте настроен CI/CD пайплайн с использованием **GitHub Actions**. 
+- Конфигурация: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+- Подробное описание: [`docs/cicd.md`](docs/cicd.md)
+- Пайплайн автоматически собирает все 4 сервиса, запускает тесты и публикует Docker-образы в GitHub Container Registry (GHCR) при каждом `push` в ветку `main`.
