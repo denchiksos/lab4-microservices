@@ -1,0 +1,13 @@
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\api\CreateOrderRequest.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\api\OrderController.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\common\error\GlobalExceptionHandler.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\common\error\ProblemDetails.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\common\idempotency\IdempotencyFilter.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\domain\Order.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\domain\OrderCancelledEvent.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\domain\OrderItem.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\domain\OrderPaidEvent.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\domain\OrderRepository.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\domain\OrderStatus.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\OrderServiceApplication.java
+C:\dev\lab4\services\order-service\src\main\java\com\lab4\order\saga\OrderSaga.java

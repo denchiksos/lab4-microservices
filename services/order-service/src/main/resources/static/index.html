@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медицинский центр — Запись к врачу</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800">
+
+    <!-- Шапка -->
+    <header class="bg-blue-600 text-white py-6 shadow-md">
+        <div class="container mx-auto px-4">
+            <h1 class="text-3xl font-bold">🏥 Медицинский центр</h1>
+            <p class="text-blue-100 mt-2">Запись на прием онлайн</p>
+        </div>
+    </header>
+
+    <!-- Контент -->
+    <main class="container mx-auto px-4 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Карточки врачей -->
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="bg-blue-500 h-32 flex items-center justify-center text-white text-5xl">👨‍⚕️</div>
+                <div class="p-6">
+                    <h2 class="text-xl font-bold">Терапевт</h2>
+                    <p class="text-gray-500 mt-2">Доступно слотов: <span id="doc-1-count" class="font-bold text-green-600">100</span></p>
+                    <button onclick="goToPayment('Doc-1', 500, 'Терапевт')" class="mt-4 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                        Записаться (500 ₽)
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="bg-green-500 h-32 flex items-center justify-center text-white text-5xl">👩‍⚕️</div>
+                <div class="p-6">
+                    <h2 class="text-xl font-bold">Кардиолог</h2>
+                    <p class="text-gray-500 mt-2">Доступно слотов: <span id="doc-2-count" class="font-bold text-green-600">50</span></p>
+                    <button onclick="goToPayment('Doc-2', 1000, 'Кардиолог')" class="mt-4 w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition">
+                        Записаться (1000 ₽)
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div class="bg-red-500 h-32 flex items-center justify-center text-white text-5xl">🦷</div>
+                <div class="p-6">
+                    <h2 class="text-xl font-bold">Стоматолог</h2>
+                    <p class="text-gray-500 mt-2">Доступно слотов: <span id="doc-3-count" class="font-bold text-green-600">0</span></p>
+                    <button onclick="goToPayment('Doc-3', 1500, 'Стоматолог')" class="mt-4 w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded transition">
+                        Записаться (1500 ₽)
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Загружаем список врачей при открытии страницы
+        async function loadDoctors() {
+            try {
+                const res = await fetch('http://localhost:8083/api/schedule/doctors');
+                const data = await res.json();
+                if (data['Doc-1'] !== undefined) document.getElementById('doc-1-count').innerText = data['Doc-1'];
+                if (data['Doc-2'] !== undefined) document.getElementById('doc-2-count').innerText = data['Doc-2'];
+                if (data['Doc-3'] !== undefined) document.getElementById('doc-3-count').innerText = data['Doc-3'];
+            } catch (e) {
+                console.error('Не удалось загрузить расписание', e);
+            }
+        }
+
+        // Переход на страницу оплаты
+        function goToPayment(sku, price, doctorName) {
+            window.location.href = `/payment.html?sku=${sku}&price=${price}&doctor=${encodeURIComponent(doctorName)}`;
+        }
+
+        // Инициализация
+        loadDoctors();
+    </script>
+</body>
+</html>

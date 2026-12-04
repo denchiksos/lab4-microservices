@@ -1,0 +1,6 @@
+com\lab4\payment\api\PaymentController$PayRequest.class
+com\lab4\payment\domain\PaymentStatus.class
+com\lab4\payment\domain\PaymentRepository.class
+com\lab4\payment\domain\Payment.class
+com\lab4\payment\api\PaymentController.class
+com\lab4\payment\PaymentServiceApplication.class

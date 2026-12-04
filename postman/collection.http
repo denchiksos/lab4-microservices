@@ -1,0 +1,60 @@
+@orderBase = http://localhost:8081
+@scheduleBase = http://localhost:8083
+@notificationBase = http://localhost:8084
+
+### 1. Проверить список врачей (до записи)
+GET {{scheduleBase}}/api/schedule/doctors
+
+### 2. Создать запись к врачу — happy path (500 < 10000)
+POST {{orderBase}}/api/appointments
+Content-Type: application/json
+Idempotency-Key: appointment-happy-001
+
+{
+  "customerId": "patient-1",
+  "items": [
+    { "sku": "Doc-1", "quantity": 1, "price": 500.00 }
+  ]
+}
+
+### 3. Получить запись (замени APPOINTMENT_ID на реальный id из ответа шага 2)
+GET {{orderBase}}/api/appointments/APPOINTMENT_ID
+
+### 4. Список врачей после записи (Doc-1 должно уменьшиться на 1)
+GET {{scheduleBase}}/api/schedule/doctors
+
+### 5. Уведомления по записи (замени APPOINTMENT_ID)
+GET {{notificationBase}}/api/notifications/APPOINTMENT_ID
+
+### 6. Создать запись — сбой оплаты (20000 > 10000)
+POST {{orderBase}}/api/appointments
+Content-Type: application/json
+Idempotency-Key: appointment-fail-002
+
+{
+  "customerId": "patient-2",
+  "items": [
+    { "sku": "Doc-2", "quantity": 2, "price": 10000.00 }
+  ]
+}
+
+### 7. Получить запись после сбоя (замени APPOINTMENT_ID — статус должен быть CANCELLED)
+GET {{orderBase}}/api/appointments/APPOINTMENT_ID
+
+### 8. Список врачей после сбоя (Doc-2 должно остаться без изменений)
+GET {{scheduleBase}}/api/schedule/doctors
+
+### 9. Уведомление об отмене (замени APPOINTMENT_ID)
+GET {{notificationBase}}/api/notifications/APPOINTMENT_ID
+
+### 10. Идемпотентность — повтор запроса 2 с тем же ключом
+POST {{orderBase}}/api/appointments
+Content-Type: application/json
+Idempotency-Key: appointment-happy-001
+
+{
+  "customerId": "patient-1",
+  "items": [
+    { "sku": "Doc-1", "quantity": 1, "price": 500.00 }
+  ]
+}

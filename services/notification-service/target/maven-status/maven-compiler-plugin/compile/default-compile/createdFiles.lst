@@ -1,0 +1,5 @@
+com\lab4\notification\domain\Notification.class
+com\lab4\notification\domain\NotificationRepository.class
+com\lab4\notification\api\NotificationController.class
+com\lab4\notification\api\NotificationController$CreateNotificationRequest.class
+com\lab4\notification\NotificationServiceApplication.class

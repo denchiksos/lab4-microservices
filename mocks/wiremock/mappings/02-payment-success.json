@@ -1,0 +1,14 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/psp/charge"
+  },
+  "response": {
+    "status": 200,
+    "headers": { "Content-Type": "application/json" },
+    "jsonBody": {
+      "status": "approved",
+      "transactionId": "tx-123"
+    }
+  }
+}

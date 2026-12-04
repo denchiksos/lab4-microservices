@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # Мок платежного шлюза
+  wiremock:
+    image: wiremock/wiremock:3.9.1
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./mocks/wiremock/mappings:/home/wiremock/mappings
+
+  # Сервис заказов
+  order-service:
+    build: ./services/order-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - wiremock
+      - inventory-service
+      - payment-service
+      - notification-service
+
+  # Сервис склада
+  inventory-service:
+    build: ./services/inventory-service
+    ports:
+      - "8083:8083"
+
+  # Сервис оплаты
+  payment-service:
+    build: ./services/payment-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - wiremock
+
+  # Сервис уведомлений
+  notification-service:
+    build: ./services/notification-service
+    ports:
+      - "8084:8084"
